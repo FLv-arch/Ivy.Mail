@@ -1,11 +1,11 @@
-<img src="public/icon-192.png" alt="Mailflare" width="96" />
+<img src="public/icon-192.png" alt="Ivy.Mail" width="96" />
 
 
-# Mailflare
+# Ivy.Mail
 
 A self-hosted alternative to Google Workspace: **custom domain email**, **calendar, Drive, booking** and **built-in AI agents**. For people and teams who want their own mail on Cloudflare, Docker or Vercel.
 
-**Don't want to manage a deployment?** Try [Mailflare Cloud](https://mailflare.co?ref=github), with high-deliverability email.
+Ivy.Mail is based on [Mailflare](https://github.com/hieunc229/mailflare) and keeps its AGPL-3.0 license. Technical identifiers (the `mailflare` Worker name, `MAILFLARE_*` variables, package name) are unchanged.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/FLv-arch/mailflare) 
 <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FFLv-arch%2Fmailflare&amp;env=CRON_SECRET&amp;envDescription=See%20docs%2Fdeploy-vercel.md&amp;envLink=https%3A%2F%2Fgithub.com%2FFLv-arch%2Fmailflare%2Fblob%2Fmain%2Fdocs%2Fdeploy-vercel.md" rel="nofollow"><img src="https://camo.githubusercontent.com/ff0e5692ba93a62d065d9523e5a7e15ed5e2e15a2866758b3276a4f7b77eaac6/68747470733a2f2f76657263656c2e636f6d2f627574746f6e" alt="Deploy with Vercel" data-canonical-src="https://vercel.com/button" style="max-width: 100%;height: 39px;"></a>
