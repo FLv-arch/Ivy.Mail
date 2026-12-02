@@ -238,6 +238,8 @@ export async function getUpdateStatus(
 
 /** `target` is the release tag or commit the update was offered for; the workflow installs exactly that. */
 export async function dispatchUpdateWorkflow(target?: string) {
+  // Fork: deploy-update.yml was removed so upstream is never merged over local changes.
+  if (UPDATE_WORKFLOW) throw new Error("Self-update is disabled in this fork. Pull upstream changes by hand if you want them.");
   const env = getEnv();
 
   const config = getDispatchConfig(env);

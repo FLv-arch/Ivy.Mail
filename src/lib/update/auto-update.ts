@@ -4,7 +4,6 @@ import { appSettings } from "@/db/schema";
 import { applyPendingMigrations, getMigrationStatus } from "@/lib/migrations/service";
 import { isNodeRuntime } from "@/lib/runtime";
 import type { UpdateChannel } from "@/app/api/admin/update/types";
-import { dispatchUpdateWorkflow, getUpdateStatus } from "@/app/api/admin/update/utils";
 
 const SETTINGS_ID = "default";
 
@@ -51,16 +50,5 @@ export async function runAutoUpdate(env: CloudflareEnv) {
 			return;
 		}
 	}
-
-	try {
-		const status = await getUpdateStatus(env, settings.channel);
-		const target = status.targetCommit ?? status.targetVersion;
-		if (!status.available || !target) return;
-		const [row] = await getDb(env).select({ version: appSettings.autoUpdateDispatchedVersion }).from(appSettings).where(eq(appSettings.id, SETTINGS_ID)).limit(1);
-		if (row?.version === target) return;
-		await dispatchUpdateWorkflow(status.targetCommit ?? status.targetTag);
-		await getDb(env).update(appSettings).set({ autoUpdateDispatchedVersion: target }).where(eq(appSettings.id, SETTINGS_ID));
-	} catch (error) {
-		console.error("Auto-update dispatch failed", error);
-	}
+	// Fork: no upstream update dispatch (deploy-update.yml was removed); only pending migrations are applied.
 }
