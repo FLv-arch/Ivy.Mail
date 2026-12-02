@@ -69,9 +69,9 @@ The button runs `.github/workflows/deploy-update.yml` in your repository. It com
    | Cloudflare Worker | `GITHUB_UPDATE_REPO` | Variable | Your repository, `owner/repository` |
    | Cloudflare Worker | `GITHUB_UPDATE_REF` | Variable, optional | Branch to update; default branch if unset |
    | GitHub → Actions | `MAILFLARE_UPDATE_TOKEN` | Secret | The same token |
-   | GitHub → Actions | `UPDATE_SOURCE_REPOSITORY` | Variable, optional | Upstream; default `FLv-arch/mailflare` |
+   | GitHub → Actions | `UPDATE_SOURCE_REPOSITORY` | Variable, optional | Upstream; default `FLv-arch/Ivy.Mail` |
 
-3. Check that `.github/workflows/deploy-update.yml` exists on the branch. If it is missing or older, copy the [current workflow](https://github.com/FLv-arch/mailflare/blob/main/.github/workflows/deploy-update.yml) once by hand. A workflow cannot install itself.
+3. Check that `.github/workflows/deploy-update.yml` exists on the branch. If it is missing or older, copy the [current workflow](https://github.com/FLv-arch/Ivy.Mail/blob/main/.github/workflows/deploy-update.yml) once by hand. A workflow cannot install itself.
 
 ### Database migrations
 
